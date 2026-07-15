@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Last Breath — Earth's Vital Signs. Live.</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap');
+    
+    :root {
+      --deep: #010f1a;
+      --ocean: #021a2e;
+      --navy: #042C53;
+      --steel: #0C447C;
+      --teal: #1D9E75;
+      --teal-mid: #5DCAA5;
+      --teal-pale: #9FE1CB;
+      --green-dark: #0a1f0a;
+      --red: #E24B4A;
+      --amber: #EF9F27;
+      --white: #F0F4F8;
+      --muted: #8BAFC7;
+    }
+  </style>
+  
+  <!-- Tailwind v4 CDN -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  
+  <style type="text/tailwindcss">
+    @theme {
+      --color-deep: #010f1a;
+      --color-ocean: #021a2e;
+      --color-navy: #042C53;
+      --color-steel: #0C447C;
+      --color-teal: #1D9E75;
+      --color-teal-mid: #5DCAA5;
+      --color-teal-pale: #9FE1CB;
+      --color-green-dark: #0a1f0a;
+      --color-red: #E24B4A;
+      --color-amber: #EF9F27;
+      --color-white: #F0F4F8;
+      --color-muted: #8BAFC7;
+      
+      --font-sans: "Inter", sans-serif;
+      --font-serif: "Playfair Display", serif;
+    }
+    
+    /* Custom Keyframe Animations */
+    @keyframes spin-globe {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-globe {
+      animation: spin-globe 30s linear infinite;
+    }
+    
+    @keyframes pulse1 {
+      0%, 100% { transform: scale(1.2); opacity: 0.5; }
+      50% { transform: scale(1.25); opacity: 0.1; }
+    }
+    @keyframes pulse2 {
+      0%, 100% { transform: scale(1.4); opacity: 0.5; }
+      50% { transform: scale(1.47); opacity: 0.1; }
+    }
+    @keyframes pulse3 {
+      0%, 100% { transform: scale(1.6); opacity: 0.5; }
+      50% { transform: scale(1.68); opacity: 0.1; }
+    }
+    .animate-pulse1 { animation: pulse1 3s infinite; }
+    .animate-pulse2 { animation: pulse2 3s infinite 0.8s; }
+    .animate-pulse3 { animation: pulse3 3s infinite 1.6s; }
+    
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(226, 75, 74, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(226, 75, 74, 0.6); }
+    }
+    .animate-glow {
+      animation: glow 3s infinite;
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.3); }
+      28% { transform: scale(1); }
+    }
+    .animate-heartbeat {
+      animation: heartbeat 1.2s ease infinite;
+    }
+    
+    @keyframes ticker-slide {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .animate-ticker {
+      animation: ticker-slide 20s linear infinite;
+    }
+    
+    @keyframes wave-slide-1 {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-1440px, 0, 0); }
+    }
+    @keyframes wave-slide-2 {
+      0% { transform: translate3d(-1440px, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .animate-wave-1 { animation: wave-slide-1 8s linear infinite; }
+    .animate-wave-2 { animation: wave-slide-2 12s linear infinite; }
+    .animate-wave-3 { animation: wave-slide-1 16s linear infinite; }
+    
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(600px) rotate(360deg); opacity: 0; }
+    }
+    .animate-fall {
+      animation: fall 10s ease-in infinite;
+    }
+    
+    /* Scroll Animation */
+    .fade-in-scroll, .card, .panel {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+    
+    /* Staggered delay for cards */
+    .card:nth-child(1) { transition-delay: 0s; }
+    .card:nth-child(2) { transition-delay: 0.1s; }
+    .card:nth-child(3) { transition-delay: 0.2s; }
+    .card:nth-child(4) { transition-delay: 0.3s; }
+    
+    /* Pulse for green dot */
+    @keyframes green-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+    .animate-green-pulse {
+      animation: green-pulse 1.5s infinite;
+    }
+    
+    /* Heartbeat animation for pulse ring */
+    @keyframes beat {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.4; }
+    }
+    
+    /* Floating Notification styling */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-deep text-white font-sans antialiased selection:bg-steel selection:text-white">
+
+  <!-- SECTION 1 — NAVBAR (sticky) -->
+  <header id="navbar" class="sticky top-0 z-50 bg-deep border-b border-steel transition-transform duration-500">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <!-- Left: pulsing green dot + "VitalEarth" -->
+      <div class="flex items-center gap-3">
+        <div class="w-2.5 h-2.5 rounded-full bg-teal animate-green-pulse"></div>
+        <span class="text-white font-sans font-semibold text-lg tracking-tight">VitalEarth</span>
+      </div>
+      
+      <!-- Center: anchor links (desktop/tablet) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#overview" class="hover:text-white transition-colors duration-200">Overview</a>
+        <a href="#climate" class="hover:text-white transition-colors duration-200">Climate</a>
+        <a href="#ocean" class="hover:text-white transition-colors duration-200">Ocean</a>
+        <a href="#forest" class="hover:text-white transition-colors duration-200">Forest</a>
+        <a href="#air" class="hover:text-white transition-colors duration-200">Air</a>
+      </nav>
+      
+      <!-- Right: blinking green dot + live clock -->
+      <div class="flex items-center gap-3">
+        <div class="w-1.5 h-1.5 rounded-full bg-teal animate-ping"></div>
+        <span id="live-clock" class="text-xs font-mono text-muted tracking-widest font-medium uppercase">Live · 00:00:00 UTC</span>
+        <!-- Hamburger Menu Button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden text-white focus:outline-none ml-2" aria-label="Toggle navigation menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile dropdown nav -->
+    <div id="mobile-menu" class="hidden md:hidden bg-deep border-b border-steel px-4 py-4 flex flex-col gap-4 text-sm font-medium text-muted">
+      <a href="#overview" onclick="toggleMobileMenu()" class="hover:text-white py-1">Overview</a>
+      <a href="#climate" onclick="toggleMobileMenu()" class="hover:text-white py-1">Climate</a>
+      <a href="#ocean" onclick="toggleMobileMenu()" class="hover:text-white py-1">Ocean</a>
+      <a href="#forest" onclick="toggleMobileMenu()" class="hover:text-white py-1">Forest</a>
+      <a href="#air" onclick="toggleMobileMenu()" class="hover:text-white py-1">Air</a>
+    </div>
+  </header>
+
+  <!-- MAIN SCROLLING CONTAINER (Responsive Bento Grid layout on desktop) -->
+  <main class="w-full">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8 max-w-7xl mx-auto px-4 py-6 md:py-12">
+      
+      <!-- COLUMN 1 — EARTH VISUALIZATION & HERO (Sticky on Desktop) -->
+      <div id="hero" class="lg:col-span-4 lg:sticky lg:top-24 bg-ocean rounded-2xl border border-steel flex flex-col items-center justify-center relative p-8 lg:p-10 text-center shadow-lg lg:h-[calc(100vh-140px)]">
+        <!-- Hero Quote -->
+        <div id="hero-quote" class="mb-6 opacity-0 translate-y-4 transition-all duration-1000">
+          <h1 class="font-serif italic font-bold text-3xl sm:text-4xl text-white mb-2 leading-tight">"Earth is speaking."</h1>
+          <h2 class="font-serif italic font-bold text-3xl sm:text-4xl text-teal-mid leading-tight">"Are you listening?"</h2>
+        </div>
+        
+        <!-- EARTH GLOBE -->
+        <div class="relative w-[180px] h-[180px] sm:w-[240px] sm:h-[240px] flex items-center justify-center my-6">
+          <!-- SVG Globe -->
+          <div class="animate-spin-globe w-full h-full">
+            <svg viewBox="0 0 280 280" class="w-full h-full">
+              <defs>
+                <clipPath id="globe-clip">
+                  <circle cx="140" cy="140" r="138" />
+                </clipPath>
+              </defs>
+              <circle cx="140" cy="140" r="138" fill="#0C447C" />
+              <g clip-path="url(#globe-clip)">
+                <!-- Americas -->
+                <path d="M20,60 C40,40 80,60 70,120 C60,180 40,200 30,240 C50,250 30,270 20,260 Z" fill="#1D9E75" />
+                <path d="M50,110 C60,100 85,120 75,150 C65,180 50,170 50,110 Z" fill="#27500A" />
+                <!-- Africa -->
+                <ellipse cx="145" cy="150" rx="42" ry="52" fill="#1D9E75" transform="rotate(-15 145 150)" />
+                <ellipse cx="135" cy="160" rx="25" ry="35" fill="#27500A" transform="rotate(-15 135 160)" />
+                <!-- Europe/Asia -->
+                <path d="M110,40 C140,25 190,30 230,50 C250,70 240,100 200,110 C170,120 140,100 120,80 Z" fill="#1D9E75" />
+                <path d="M150,55 C170,45 200,50 210,75 C190,90 170,80 150,55 Z" fill="#27500A" />
+                <!-- Australia -->
+                <ellipse cx="230" cy="210" rx="22" ry="16" fill="#1D9E75" />
+                <circle cx="225" cy="205" r="10" fill="#27500A" />
+              </g>
+            </svg>
+          </div>
+          
+          <!-- Concentric rings -->
+          <div class="absolute inset-0 rounded-full border-[1.5px] border-teal pointer-events-none animate-pulse1"></div>
+          <div class="absolute inset-0 rounded-full border border-teal-mid pointer-events-none animate-pulse2"></div>
+          <div class="absolute inset-0 rounded-full border-[0.5px] border-teal-pale pointer-events-none animate-pulse3"></div>
+        </div>
+        
+        <!-- BELOW GLOBE: Health Score -->
+        <div class="mt-4 text-center">
+          <div class="inline-block px-8 py-4 rounded-2xl bg-navy border border-steel relative animate-glow">
+            <span class="text-5xl sm:text-6xl font-serif text-red font-bold tracking-tight">38</span>
+            <span class="text-xl sm:text-2xl text-muted font-medium">/100</span>
+          </div>
+          <p class="text-teal-mid text-xs font-semibold mt-4 tracking-wider uppercase font-sans">Critical — deteriorating fast</p>
+        </div>
+      </div>
+      
+      <!-- COLUMN 2 — BENTO GRID RIGHT COLUMN (Overview stats + 4 Detailed Panels) -->
+      <div class="lg:col-span-8 flex flex-col gap-6 mt-6 lg:mt-0">
+        
+        <!-- Row 1: Overview Pulse Stats (id="overview") -->
+        <div id="overview" class="bg-ocean rounded-2xl border border-[#0C447C] p-6 shadow-lg">
+          <div class="flex items-center gap-2 mb-5">
+            <span class="text-xs font-semibold tracking-widest text-teal-pale uppercase font-sans">Overview pulse</span>
+            <div class="flex-1 h-[1.5px] bg-[#0C447C]"></div>
+          </div>
+          
+          <!-- 4 Vital Stats Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1 -->
+            <div class="card bg-navy border-l-4 border-teal p-5 rounded-xl hover:bg-steel transition-all duration-300">
+              <div class="text-muted text-[10px] font-bold uppercase tracking-wider mb-1">CO₂ level</div>
+              <div class="text-xl sm:text-2xl font-bold text-red font-mono tracking-tight" id="val-co2">0.0 ppm</div>
+              <div class="text-teal-pale text-[10px] mt-1 font-semibold">+3.2 this year</div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card bg-navy border-l-4 border-amber p-5 rounded-xl hover:bg-steel transition-all duration-300">
+              <div class="text-muted text-[10px] font-bold uppercase tracking-wider mb-1">Temp rise</div>
+              <div class="text-xl sm:text-2xl font-bold text-amber font-mono tracking-tight" id="val-temp">+0.0°C</div>
+              <div class="text-teal-pale text-[10px] mt-1 font-semibold">vs pre-industrial</div>
+            </div>
+            <!-- Card 3 -->
+            <div class="card bg-navy border-l-4 border-red p-5 rounded-xl hover:bg-steel transition-all duration-300">
+              <div class="text-muted text-[10px] font-bold uppercase tracking-wider mb-1">Forest lost today</div>
+              <div class="text-xl sm:text-2xl font-bold text-red font-mono tracking-tight" id="val-forest">0 ha</div>
+              <div class="text-teal-pale text-[10px] mt-1 font-semibold">5,900 football fields</div>
+            </div>
+            <!-- Card 4 -->
+            <div class="card bg-navy border-l-4 border-amber p-5 rounded-xl hover:bg-steel transition-all duration-300">
+              <div class="text-muted text-[10px] font-bold uppercase tracking-wider mb-1">Sea level rise</div>
+              <div class="text-xl sm:text-2xl font-bold text-amber font-mono tracking-tight" id="val-sea">+0.0 mm/yr</div>
+              <div class="text-teal-pale text-[10px] mt-1 font-semibold">accelerating</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rows 2 & 3: Detailed Bento Grid (2 Columns, 2 Rows) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- SECTION 4 — CLIMATE (id="climate") -->
+          <section id="climate" class="panel bg-[#021a2e] border border-[#0C447C] rounded-2xl p-6 flex flex-col justify-between space-y-6 shadow-lg">
+            <div>
+              <h3 class="text-xl font-bold text-white flex items-center gap-2 font-sans">
+                Climate pulse
+                <span class="inline-block text-red animate-heartbeat text-base">❤️</span>
+              </h3>
+              <p class="text-muted text-xs leading-relaxed mt-2 font-sans">
+                Carbon concentration acts as a thermal blanket, trapping solar radiation and driving planetary temperatures past critical baseline thresholds.
+              </p>
+            </div>
+            
+            <!-- Bar chart (pure CSS, no library) -->
+            <div class="bg-deep rounded-xl p-4 border border-[#0C447C]">
+              <h4 class="text-[10px] font-semibold text-teal-pale mb-4 uppercase tracking-wider font-sans">Atmospheric CO₂ ppm (1960 - 2026)</h4>
+              <div class="flex items-end justify-between h-[120px] relative px-1 pt-4">
+                <!-- 1960 -->
+                <div class="flex-1 flex flex-col items-center justify-end h-full group px-0.5 relative">
+                  <div class="w-full bg-[#185FA5] rounded-t transition-all duration-1000 scale-y-0 origin-bottom" style="height: 74.1%;" data-bar></div>
+                  <div class="text-[9px] text-muted mt-1.5">1960</div>
+                  <div class="absolute bottom-full mb-1 bg-deep border border-steel text-white text-[9px] py-1 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 font-mono">317 ppm</div>
+                </div>
+                <!-- 1970 -->
+                <div class="flex-1 flex flex-col items-center justify-end h-full group px-0.5 relative">
+                  <div class="w-full bg-[#185FA5] rounded-t transition-all duration-1000 scale-y-0 origin-bottom" style="height: 75.9%;" data-bar></div>
+                  <div class="text-[9px] text-muted mt-1.5">1970</div>
+                  <div class="absolute bottom-full mb-1 bg-deep border border-steel text-white text-[9px] py-1 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 font-mono">325 ppm</div>
+                </div>
+                <!-- 1980 -->
+                <div class="flex-1 flex flex-col items-center justify-end h-full group px-0.5 relative">
+                  <div class="w-full bg-[#185FA5] rounded-t transition-all duration-1000 scale-y-0 origin-bottom" style="height: 78.3%;" data-bar></div>
+                  <div class="text-[9px] text-muted mt-1.5">1980</div>
+                  <div class="absolute bottom-full mb-1 bg-deep border border-steel text-white text-[9px] py-1 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 font-mono">335 ppm</div>
+                </div>
+                <!-- 1990 -->
+                <div class="flex-1 flex flex-col items-center justify-end h-full group px-0.5 relative">
+                  <div class="w-full bg-[#185FA5] rounded-t transition-all duration-1000 scale-y-0 origin-bottom" style="height: 82.7%;" data-bar></div>
+                  <div class="text-[9px] text-muted mt-1.5">1990</div>
+                  <div class="absolute bottom-full mb-1 bg-deep border border-steel text-white text-[9px] py-1 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 font-mono">354 ppm</div>
+                </div>
+                <!-- 2000 -->
+                <div class="flex-1 flex flex-col items-center justify-end h-full group px-0.5 relative">
+                  <div class="w-full bg-[#185FA5] rounded-t transition-all duration-1000 scale-y-0 origin-bottom" style="height: 86.2%;" data-bar></div>
+                  <div class="text-[9px] text-muted mt-1.5">2000</div>
+                  <div class="absolute bottom-full mb-1 bg-deep border border-steel text-white text-[9px] py-1 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 font-mono">369 ppm</div>
+                </div>
+                <!-- 2010 -->
+                <div class="flex-1 flex flex-col items-center justify-end h-full group px-0.5 relative">
+                  <div class="w-full bg-[#185FA5] rounded-t transition-all duration-1000 scale-y-0 origin-bottom" style="height: 90.7%;" data-bar></div>
+                  <div class="text-[9px] text-muted mt-1.5">2010</div>
+                  <div class="absolute bottom-full mb-1 bg-deep border border-steel text-white text-[9px] py-1 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 font-mono">388 ppm</div>
+                </div>
+                <!-- 2020 -->
+                <div class="flex-1 flex flex-col items-center justify-end h-full group px-0.5 relative">
+                  <div class="w-full bg-[#0C447C] rounded-t transition-all duration-1000 scale-y-0 origin-bottom" style="height: 96.3%;" data-bar></div>
+                  <div class="text-[9px] text-muted mt-1.5">2020</div>
+                  <div class="absolute bottom-full mb-1 bg-deep border border-steel text-white text-[9px] py-1 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 font-mono">412 ppm</div>
+                </div>
+                <!-- 2026 -->
+                <div class="flex-1 flex flex-col items-center justify-end h-full group px-0.5 relative">
+                  <div class="absolute top-0 text-[7px] font-bold text-red animate-pulse">REC</div>
+                  <div class="w-full bg-red rounded-t transition-all duration-1000 scale-y-0 origin-bottom" style="height: 100%;" data-bar></div>
+                  <div class="text-[9px] text-white font-semibold mt-1.5 font-sans">2026</div>
+                  <div class="absolute bottom-full mb-1 bg-deep border border-steel text-white text-[9px] py-1 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 font-mono">428.3 ppm</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Progress bars -->
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-[10px] font-bold mb-1 font-sans">
+                  <span class="text-white">Temperature anomaly</span>
+                  <span class="text-red font-mono">+1.4°C / 2.0°C limit</span>
+                </div>
+                <div class="w-full h-2 bg-deep rounded-full overflow-hidden border border-[#0C447C]">
+                  <div class="h-full bg-red rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-progress="70%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-bold mb-1 font-sans">
+                  <span class="text-white">Arctic ice remaining</span>
+                  <span class="text-[#378ADD] font-mono">72% remaining</span>
+                </div>
+                <div class="w-full h-2 bg-deep rounded-full overflow-hidden border border-[#0C447C]">
+                  <div class="h-full bg-[#378ADD] rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-progress="72%"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          
+          <!-- SECTION 5 — OCEAN SOUL (id="ocean") -->
+          <section id="ocean" class="panel bg-[#021a2e] border border-[#0C447C] rounded-2xl p-6 flex flex-col justify-between space-y-6 shadow-lg relative overflow-hidden">
+            <div>
+              <h3 class="text-xl font-bold text-teal-mid font-sans">Ocean soul</h3>
+              <p class="text-muted text-xs italic mt-1 font-sans">The ocean covers 71% of Earth. It is crying.</p>
+            </div>
+            
+            <!-- WAVE ANIMATION (SVG) -->
+            <div class="w-full bg-deep rounded-xl border border-[#0C447C] overflow-hidden relative h-[80px] flex items-center">
+              <svg class="absolute left-0 top-0 h-full w-[2880px]" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path class="wave-path animate-wave-1 fill-none" d="M0,60 C80,20 160,100 240,60 C320,20 400,100 480,60 C560,20 640,100 720,60 C800,20 880,100 960,60 C1040,20 1120,100 1200,60 C1280,20 1360,100 1440,60 C1520,20 1600,100 1680,60 C1760,20 1840,100 1920,60 C2000,20 2080,100 2160,60 C2240,20 2320,100 2400,60 C2480,20 2560,100 2640,60 C2720,20 2800,100 2880,60" stroke="#1D9E75" stroke-width="2.5"></path>
+                <path class="wave-path animate-wave-2 fill-none opacity-60" d="M0,60 C80,20 160,100 240,60 C320,20 400,100 480,60 C560,20 640,100 720,60 C800,20 880,100 960,60 C1040,20 1120,100 1200,60 C1280,20 1360,100 1440,60 C1520,20 1600,100 1680,60 C1760,20 1840,100 1920,60 C2000,20 2080,100 2160,60 C2240,20 2320,100 2400,60 C2480,20 2560,100 2640,60 C2720,20 2800,100 2880,60" stroke="#0F6E56" stroke-width="1.5"></path>
+                <path class="wave-path animate-wave-3 fill-none opacity-30" d="M0,60 C80,20 160,100 240,60 C320,20 400,100 480,60 C560,20 640,100 720,60 C800,20 880,100 960,60 C1040,20 1120,100 1200,60 C1280,20 1360,100 1440,60 C1520,20 1600,100 1680,60 C1760,20 1840,100 1920,60 C2000,20 2080,100 2160,60 C2240,20 2320,100 2400,60 C2480,20 2560,100 2640,60 C2720,20 2800,100 2880,60" stroke="#5DCAA5" stroke-width="1.0"></path>
+              </svg>
+            </div>
+            
+            <!-- 4 Metric Tiles -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-deep border-t border-teal p-3 rounded-xl">
+                <span class="block text-muted text-[9px] uppercase font-bold tracking-wider mb-0.5 font-sans">Ocean temp</span>
+                <span class="text-xs sm:text-sm font-bold text-red font-mono">+0.9°C warmer</span>
+              </div>
+              <div class="bg-deep border-t border-teal p-3 rounded-xl">
+                <span class="block text-muted text-[9px] uppercase font-bold tracking-wider mb-0.5 font-sans">Coral bleached</span>
+                <span class="text-xs sm:text-sm font-bold text-red font-mono">58% bleached</span>
+              </div>
+              <div class="bg-deep border-t border-teal p-3 rounded-xl">
+                <span class="block text-muted text-[9px] uppercase font-bold tracking-wider mb-0.5 font-sans">Acidity pH</span>
+                <span class="text-xs sm:text-sm font-bold text-red font-mono">8.08 — falling</span>
+              </div>
+              <div class="bg-deep border-t border-teal p-3 rounded-xl">
+                <span class="block text-muted text-[9px] uppercase font-bold tracking-wider mb-0.5 font-sans">Plastic index</span>
+                <span class="text-xs sm:text-sm font-bold text-amber font-mono">High</span>
+              </div>
+            </div>
+            
+            <!-- Quote Block -->
+            <div class="text-center pt-2.5 border-t border-[#0C447C]">
+              <p class="font-serif italic text-teal-pale text-xs leading-relaxed">
+                "The ocean remembers everything we forget."
+              </p>
+            </div>
+          </section>
+          
+          <!-- SECTION 6 — FOREST HEARTBEAT (id="forest") -->
+          <section id="forest" class="panel bg-[#0a1f0a] border border-[#27500A] rounded-2xl p-6 flex flex-col justify-between space-y-6 shadow-lg relative overflow-hidden">
+            <!-- Falling Leaves Overlay Container -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+              <div class="animate-fall absolute" style="left: 10%; animation-delay: 0s; animation-duration: 8s; width: 12px; height: 16px; background: #2d6a1a; border-radius: 50% 0; opacity: 0.7; top: -20px;"></div>
+              <div class="animate-fall absolute" style="left: 35%; animation-delay: 2s; animation-duration: 11s; width: 12px; height: 16px; background: #2d6a1a; border-radius: 50% 0; opacity: 0.7; top: -20px;"></div>
+              <div class="animate-fall absolute" style="left: 60%; animation-delay: 1s; animation-duration: 7s; width: 12px; height: 16px; background: #2d6a1a; border-radius: 50% 0; opacity: 0.7; top: -20px;"></div>
+              <div class="animate-fall absolute" style="left: 85%; animation-delay: 3s; animation-duration: 12s; width: 12px; height: 16px; background: #2d6a1a; border-radius: 50% 0; opacity: 0.7; top: -20px;"></div>
+            </div>
+            
+            <div>
+              <h3 class="text-xl font-bold text-teal-pale font-sans">Forest heartbeat</h3>
+              <p class="text-muted text-xs mt-1 font-sans">Planetary lungs are burning. Deforestation rates reach catastrophic peaks.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center relative z-10">
+              <!-- LEFT: SVG Donut Chart -->
+              <div class="flex flex-col items-center justify-center">
+                <div class="relative w-[120px] h-[120px]">
+                  <svg viewBox="0 0 200 200" class="w-full h-full">
+                    <!-- Grey base background circle -->
+                    <circle cx="100" cy="100" r="80" stroke="#010f1a" stroke-width="24" fill="none" />
+                    
+                    <!-- Green arc (69%) -->
+                    <circle id="forest-green-arc" cx="100" cy="100" r="80" stroke="#1D9E75" stroke-width="24" fill="none"
+                            stroke-dasharray="0 502" stroke-dashoffset="0" transform="rotate(-90 100 100)"
+                            class="transition-all duration-1500 ease-out" />
+                            
+                    <!-- Red arc (31%) -->
+                    <circle id="forest-red-arc" cx="100" cy="100" r="80" stroke="#E24B4A" stroke-width="24" fill="none"
+                            stroke-dasharray="0 502" stroke-dashoffset="-346.5" transform="rotate(-90 100 100)"
+                            class="transition-all duration-1500 ease-out" />
+                  </svg>
+                  <!-- Center Text -->
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="text-xl font-bold text-white font-mono leading-none">69%</span>
+                    <span class="text-[9px] text-teal-mid uppercase font-semibold tracking-wider mt-0.5 font-sans">remaining</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- RIGHT: Stats block -->
+              <div class="space-y-3">
+                <div>
+                  <span class="block text-2xl font-bold text-red font-mono">4,218 ha</span>
+                  <span class="text-[10px] text-teal-pale uppercase font-semibold tracking-wider font-sans">lost today</span>
+                </div>
+                <ul class="text-[11px] space-y-1 text-white/90 font-sans">
+                  <li class="flex items-center gap-1.5">
+                    <span class="text-red font-bold">▪</span> 3 trees / second
+                  </li>
+                  <li class="flex items-center gap-1.5">
+                    <span class="text-red font-bold">▪</span> 5,900 football fields
+                  </li>
+                </ul>
+                
+                <!-- Amazon Alert Progress Bar -->
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10px] font-bold text-white font-sans">
+                    <span>Amazon Alert</span>
+                    <span class="text-red font-mono">81%</span>
+                  </div>
+                  <div class="w-full h-2 bg-deep rounded-full overflow-hidden border border-[#0C447C]">
+                    <div class="h-full bg-red rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-forest-progress="81%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          
+          <!-- SECTION 7 — AIR QUALITY (id="air") -->
+          <section id="air" class="panel bg-[#f8fafb] border border-steel rounded-2xl p-6 flex flex-col justify-between space-y-6 shadow-lg text-slate-900">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 font-sans">Air quality right now</h3>
+              <p class="text-slate-500 text-xs mt-1 font-sans">Breathing data, updated every hour.</p>
+            </div>
+            
+            <!-- City AQIs -->
+            <div class="space-y-3.5">
+              <!-- Delhi -->
+              <div class="row flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <span class="text-xs sm:text-sm font-semibold text-slate-900 w-16 font-sans">Delhi</span>
+                <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden border border-slate-300 relative">
+                  <div class="h-full bg-red rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-aqi-fill="95.6%"></div>
+                </div>
+                <div class="flex items-center justify-end gap-2 w-20">
+                  <span class="px-2 py-0.5 text-[9px] font-bold text-white bg-red rounded tracking-wide font-sans">287 AQI</span>
+                </div>
+              </div>
+              
+              <!-- Beijing -->
+              <div class="row flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <span class="text-xs sm:text-sm font-semibold text-slate-900 w-16 font-sans">Beijing</span>
+                <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden border border-slate-300 relative">
+                  <div class="h-full bg-red rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-aqi-fill="67%"></div>
+                </div>
+                <div class="flex items-center justify-end gap-2 w-20">
+                  <span class="px-2 py-0.5 text-[9px] font-bold text-white bg-red rounded tracking-wide font-sans">201 AQI</span>
+                </div>
+              </div>
+              
+              <!-- London -->
+              <div class="row flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <span class="text-xs sm:text-sm font-semibold text-slate-900 w-16 font-sans">London</span>
+                <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden border border-slate-300 relative">
+                  <div class="h-full bg-teal rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-aqi-fill="14%"></div>
+                </div>
+                <div class="flex items-center justify-end gap-2 w-20">
+                  <span class="px-2 py-0.5 text-[9px] font-bold text-white bg-teal rounded tracking-wide font-sans">42 AQI</span>
+                </div>
+              </div>
+              
+              <!-- New York -->
+              <div class="row flex items-center justify-between gap-2 pb-0.5">
+                <span class="text-xs sm:text-sm font-semibold text-slate-900 w-16 font-sans">New York</span>
+                <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden border border-slate-300 relative">
+                  <div class="h-full bg-teal rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-aqi-fill="12.7%"></div>
+                </div>
+                <div class="flex items-center justify-end gap-2 w-20">
+                  <span class="px-2 py-0.5 text-[9px] font-bold text-white bg-teal rounded tracking-wide font-sans">38 AQI</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SECTION 8 — CALL TO ACTION -->
+  <section id="cta" class="bg-ocean border-t border-steel py-20 px-4 text-center">
+    <div class="max-w-3xl mx-auto space-y-8">
+      <h2 class="font-serif italic font-bold text-3xl sm:text-4xl text-white leading-snug">
+        "Tomorrow's Earth depends on today's choices."
+      </h2>
+      <p class="font-sans text-muted text-base sm:text-lg">
+        Every data point on this dashboard is a distress signal. Together, we can restore balance to the atmosphere, oceans, forests, and air.
+      </p>
+      
+      <!-- Share Button -->
+      <div class="pt-2">
+        <button onclick="shareApp()" class="border-2 border-teal text-teal hover:bg-teal hover:text-white px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 cursor-pointer shadow-lg hover:shadow-teal/20">
+          Share VitalEarth
+        </button>
+      </div>
+      
+      <!-- Last updated ticks -->
+      <p id="last-updated-time" class="text-xs font-mono text-teal-pale tracking-wider font-semibold">
+        Last updated 0 seconds ago
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 9 — FOOTER -->
+  <footer class="bg-deep border-t border-steel py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+      <span class="text-[11px] sm:text-xs text-muted font-medium text-center sm:text-left">
+        Data Sources: NASA · NOAA · Global Forest Watch · OpenAQ · IPCC 2026
+      </span>
+      <span class="text-red text-xs sm:text-sm font-bold tracking-widest uppercase">
+        Earth needs you now.
+      </span>
+    </div>
+  </footer>
+
+  <!-- FLOATING PRESENT MODE BUTTON -->
+  <button id="present-btn" onclick="togglePresentMode()" class="fixed bottom-6 right-6 z-50 bg-teal hover:bg-teal-mid text-white font-semibold text-sm sm:text-base px-6 py-3 rounded-full shadow-xl shadow-teal/25 hover:shadow-teal/40 border border-teal-pale/20 transition-all duration-300 cursor-pointer flex items-center gap-2">
+    <span>▶ Present</span>
+  </button>
+
+  <!-- SEAMLESS TICKER STRIP (bottom of the page layout) -->
+  <div class="w-full">
+    <div class="ticker-container bg-[#1a0808] h-10 border-t border-red/20 border-b border-red/20 overflow-hidden relative flex items-center">
+      <div class="animate-ticker whitespace-nowrap text-red text-xs sm:text-sm font-semibold tracking-wider flex items-center">
+        <span class="px-4 select-none">⚠ CO₂ hits record 428 ppm · Amazon lost 4,200 ha in 24 hrs · 3 species extinct today · Ocean pH lowest ever recorded · Arctic ice 28% below 1980s baseline · Sea level rising 3.7mm/yr ·</span>
+        <span class="px-4 select-none">⚠ CO₂ hits record 428 ppm · Amazon lost 4,200 ha in 24 hrs · 3 species extinct today · Ocean pH lowest ever recorded · Arctic ice 28% below 1980s baseline · Sea level rising 3.7mm/yr ·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Overlay -->
+  <div id="toast" class="fixed top-24 right-6 z-50 bg-navy border border-teal text-white px-5 py-3 rounded-xl shadow-2xl opacity-0 transform translate-y-2 pointer-events-none text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="text-teal text-base">✓</span>
+    <span id="toast-msg">App URL copied to clipboard!</span>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Live Clock ticking every second in UTC
+    function updateClock() {
+      const liveClockEl = document.getElementById('live-clock');
+      if (liveClockEl) {
+        const now = new Date();
+        const hrs = String(now.getUTCHours()).padStart(2, '0');
+        const mins = String(now.getUTCMinutes()).padStart(2, '0');
+        const secs = String(now.getUTCSeconds()).padStart(2, '0');
+        liveClockEl.textContent = `Live · ${hrs}:${mins}:${secs} UTC`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Toggle Mobile menu dropdown
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // Toast Notification helper
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      if (!toast || !msg) return;
+      
+      msg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3000);
+    }
+
+    // Share action
+    function shareApp() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'VitalEarth',
+          text: "Earth's vital signs. Live.",
+          url: window.location.href
+        }).catch(err => console.log('Share failed', err));
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast("App URL copied to clipboard!");
+        }).catch(() => {
+          showToast("Failed to copy URL.");
+        });
+      }
+    }
+
+    // Last updated ticker
+    let secondsAgo = 0;
+    const lastUpdatedEl = document.getElementById('last-updated-time');
+    setInterval(() => {
+      secondsAgo++;
+      if (lastUpdatedEl) {
+        lastUpdatedEl.textContent = `Last updated ${secondsAgo} second${secondsAgo === 1 ? '' : 's'} ago`;
+      }
+    }, 1000);
+
+    // Easing for Count Up
+    function easeOutQuart(x) {
+      return 1 - Math.pow(1 - x, 4);
+    }
+
+    // Count Up Animation function
+    function animateCountUp(elementId, start, end, duration, formatFn) {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      
+      let startTime = null;
+      
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const easedProgress = easeOutQuart(progress);
+        const currentValue = start + (end - start) * easedProgress;
+        
+        element.textContent = formatFn(currentValue);
+        
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      }
+      
+      window.requestAnimationFrame(step);
+    }
+
+    // Trigger Count Ups on load
+    window.addEventListener('load', () => {
+      // Fade in hero quote
+      const quote = document.getElementById('hero-quote');
+      if (quote) {
+        quote.classList.remove('opacity-0', 'translate-y-4');
+        quote.classList.add('opacity-100', 'translate-y-0');
+      }
+      
+      // Animate 4 vital stats
+      animateCountUp('val-co2', 0, 428.3, 2000, v => `${v.toFixed(1)} ppm`);
+      animateCountUp('val-temp', 0, 1.4, 2000, v => `+${v.toFixed(1)}°C`);
+      animateCountUp('val-forest', 0, 4218, 2000, v => `${Math.floor(v).toLocaleString()} ha`);
+      animateCountUp('val-sea', 0, 3.7, 2000, v => `+${v.toFixed(1)} mm/yr`);
+    });
+
+    // Present Mode Auto-Scroll
+    let presentInterval = null;
+    let currentSectionIndex = 0;
+    const sectionsToPresent = ['hero', 'overview', 'climate', 'ocean', 'forest', 'air', 'cta'];
+
+    function togglePresentMode() {
+      const btn = document.getElementById('present-btn');
+      const navbar = document.getElementById('navbar');
+      
+      if (presentInterval) {
+        // Stop Present Mode
+        clearInterval(presentInterval);
+        presentInterval = null;
+        btn.innerHTML = '<span>▶ Present</span>';
+        btn.classList.remove('bg-red', 'hover:bg-red/80');
+        btn.classList.add('bg-teal', 'hover:bg-teal-mid');
+        navbar.classList.remove('-translate-y-full');
+        showToast("Present mode stopped.");
+      } else {
+        // Start Present Mode
+        showToast("Present mode active. Auto-scrolling every 5 seconds.");
+        btn.innerHTML = '<span>■ Stop</span>';
+        btn.classList.remove('bg-teal', 'hover:bg-teal-mid');
+        btn.classList.add('bg-red', 'hover:bg-red/80');
+        navbar.classList.add('-translate-y-full');
+        
+        currentSectionIndex = 0;
+        const startSec = document.getElementById(sectionsToPresent[currentSectionIndex]);
+        if (startSec) {
+          startSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        presentInterval = setInterval(() => {
+          currentSectionIndex = (currentSectionIndex + 1) % sectionsToPresent.length;
+          const targetSec = document.getElementById(sectionsToPresent[currentSectionIndex]);
+          if (targetSec) {
+            targetSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 5000);
+      }
+    }
+
+    // Scroll Smoothly to Section
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').slice(1);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        }
+      });
+    });
+
+    // Intersection Observer for scroll animations (runs once per target)
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+      
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            
+            // Trigger specific sub-animations
+            
+            // 1. Forest Arc animations
+            if (entry.target.id === 'forest') {
+              const greenArc = document.getElementById('forest-green-arc');
+              const redArc = document.getElementById('forest-red-arc');
+              if (greenArc) greenArc.style.strokeDasharray = '346.5 502';
+              if (redArc) redArc.style.strokeDasharray = '155.5 502';
+              
+              // Amazon Alert progress fill
+              const forestProgress = entry.target.querySelector('[data-forest-progress]');
+              if (forestProgress) forestProgress.style.width = '81%';
+            }
+            
+            // 2. Climate progress fills
+            if (entry.target.id === 'climate') {
+              entry.target.querySelectorAll('[data-progress]').forEach(bar => {
+                const width = bar.getAttribute('data-progress');
+                bar.style.width = width;
+              });
+            }
+            
+            // 3. Air Quality progress fills
+            if (entry.target.id === 'air') {
+              entry.target.querySelectorAll('[data-aqi-fill]').forEach(bar => {
+                const width = bar.getAttribute('data-aqi-fill');
+                bar.style.width = width;
+              });
+            }
+            
+            // Unobserve to trigger only once
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      // Observe all animatable entities
+      document.querySelectorAll('.card, .panel, #hero, #overview, #cta').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>

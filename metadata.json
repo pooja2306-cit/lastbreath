@@ -1,0 +1,6 @@
+{
+  "name": "Last Breath",
+  "description": "Earth's vital signs. Live.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
